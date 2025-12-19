@@ -1,6 +1,7 @@
 import os
 import flask
 import sqlite3
+import json
 
 from dotenv import load_dotenv
 from textwrap import dedent
@@ -56,7 +57,7 @@ def store_timetable(identifier):
                 values (?, ?)
             """
             ),
-            (identifier, str(data)),
+            (identifier, json.dumps(data)),
         )
 
     return "", 204
